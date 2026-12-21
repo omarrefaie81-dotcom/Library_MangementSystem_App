@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../generated/app_localizations.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -26,9 +27,11 @@ class _LoginPageState extends State<LoginPage> {
 
   void _login() {
     if (_formKey.currentState!.validate()) {
+      final l10n = AppLocalizations.of(context)!;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Login form is valid'),
+        SnackBar(
+          content: Text(l10n.loginFormValid),
         ),
       );
     }
@@ -36,6 +39,8 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: AppColors.ivory,
       appBar: AppBar(
@@ -60,28 +65,28 @@ class _LoginPageState extends State<LoginPage> {
                       color: AppColors.deepForest,
                     ),
                     const SizedBox(height: 24),
-                    const Text(
-                      'Welcome Back!',
+                    Text(
+                      l10n.welcomeBack,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: AppColors.deepForest,
                       ),
                     ),
                     const SizedBox(height: 10),
-                    const Text(
-                      'Login to continue your reading journey.',
+                    Text(
+                      l10n.loginSubtitle,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 15,
                         color: AppColors.charcoal,
                       ),
                     ),
                     const SizedBox(height: 40),
-                    const Text(
-                      'Phone Number',
-                      style: TextStyle(
+                    Text(
+                      l10n.phone,
+                      style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         color: AppColors.deepForest,
                       ),
@@ -90,25 +95,25 @@ class _LoginPageState extends State<LoginPage> {
                     TextFormField(
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
-                      decoration: const InputDecoration(
-                        hintText: 'Enter your phone number',
-                        prefixIcon: Icon(Icons.phone_outlined),
+                      decoration: InputDecoration(
+                        hintText: l10n.enterPhone,
+                        prefixIcon: const Icon(Icons.phone_outlined),
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your phone number';
+                          return l10n.phoneRequired;
                         }
                         if (!RegExp(r'^[0-9+ ]{8,16}$')
                             .hasMatch(value.trim())) {
-                          return 'Enter a valid phone number';
+                          return l10n.invalidPhone;
                         }
                         return null;
                       },
                     ),
                     const SizedBox(height: 20),
-                    const Text(
-                      'Password',
-                      style: TextStyle(
+                    Text(
+                      l10n.password,
+                      style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         color: AppColors.deepForest,
                       ),
@@ -118,13 +123,12 @@ class _LoginPageState extends State<LoginPage> {
                       controller: _passwordController,
                       obscureText: !_isPasswordVisible,
                       decoration: InputDecoration(
-                        hintText: 'Enter your password',
+                        hintText: l10n.enterPassword,
                         prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           onPressed: () {
                             setState(() {
-                              _isPasswordVisible =
-                              !_isPasswordVisible;
+                              _isPasswordVisible = !_isPasswordVisible;
                             });
                           },
                           icon: Icon(
@@ -136,10 +140,10 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter your password';
+                          return l10n.passwordRequired;
                         }
                         if (value.length < 6) {
-                          return 'Password must be at least 6 characters';
+                          return l10n.passwordMinLength;
                         }
                         return null;
                       },
@@ -149,16 +153,17 @@ class _LoginPageState extends State<LoginPage> {
                       height: 54,
                       child: ElevatedButton(
                         onPressed: _login,
-                        child: const Text('Login'),
+                        child: Text(l10n.login),
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        const Text(
-                          "Don't have an account? ",
-                          style: TextStyle(
+                        Text(
+                          l10n.noAccount,
+                          style: const TextStyle(
                             color: AppColors.charcoal,
                           ),
                         ),
@@ -167,14 +172,13 @@ class _LoginPageState extends State<LoginPage> {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                const RegisterPage(),
+                                builder: (_) => const RegisterPage(),
                               ),
                             );
                           },
-                          child: const Text(
-                            'Register',
-                            style: TextStyle(
+                          child: Text(
+                            l10n.register,
+                            style: const TextStyle(
                               color: AppColors.deepForest,
                               fontWeight: FontWeight.bold,
                             ),

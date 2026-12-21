@@ -1,9 +1,26 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTheme {
-  static ThemeData get lightTheme {
+  static ThemeData lightTheme(Locale locale) {
+    final isArabic = locale.languageCode == 'ar';
+
+    final textTheme = isArabic
+        ? GoogleFonts.cairoTextTheme()
+        : GoogleFonts.poppinsTextTheme();
+
+    final buttonTextStyle = isArabic
+        ? GoogleFonts.cairo(
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+    )
+        : GoogleFonts.poppins(
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+    );
+
     return ThemeData(
       useMaterial3: true,
       scaffoldBackgroundColor: AppColors.ivory,
@@ -15,7 +32,7 @@ class AppTheme {
         error: AppColors.terracotta,
       ),
 
-      textTheme: GoogleFonts.cairoTextTheme(),
+      textTheme: textTheme,
 
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.ivory,
@@ -32,10 +49,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: GoogleFonts.cairo(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: buttonTextStyle,
         ),
       ),
 

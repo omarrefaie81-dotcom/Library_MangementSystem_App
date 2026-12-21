@@ -1,10 +1,12 @@
 allprojects {
     repositories {
         google()
-        mavenCentral()
+
+        maven {
+            url = uri("https://maven-central-eu.storage-download.googleapis.com/maven2")
+        }
     }
 }
-
 val newBuildDir: Directory =
     rootProject.layout.buildDirectory
         .dir("../../build")

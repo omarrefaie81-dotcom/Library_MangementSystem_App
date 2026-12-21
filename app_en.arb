@@ -1,0 +1,20 @@
+{
+  "@@locale": "en",
+  "appTitle": "Library App",
+  "welcomeTitle": "Welcome to Bokky",
+  "welcomeSubtitle": "Discover your next favorite book.",
+  "login": "Login",
+  "register": "Create Account",
+  "email": "Email",
+  "phone": "Phone Number",
+  "password": "Password",
+  "confirmPassword": "Confirm Password",
+  "fullName": "Full Name",
+  "profile": "Profile",
+  "personalInformation": "Personal Information",
+  "editProfile": "Edit Profile",
+  "logout": "Logout",
+  "language": "Language",
+  "english": "English",
+  "arabic": "العربية"
+}

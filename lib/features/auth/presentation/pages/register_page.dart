@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../generated/app_localizations.dart';
 import 'login_page.dart';
 
 class RegisterPage extends StatefulWidget {
@@ -32,22 +33,37 @@ class _RegisterPageState extends State<RegisterPage> {
 
   void _register() {
     if (_formKey.currentState!.validate()) {
+      final l10n = AppLocalizations.of(context)!;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Registration form is valid'),
+        SnackBar(
+          content: Text(l10n.registrationFormValid),
         ),
       );
     }
   }
 
+  Widget _buildLabel(String text) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontWeight: FontWeight.w600,
+        color: AppColors.deepForest,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: AppColors.ivory,
       appBar: AppBar(
         backgroundColor: AppColors.ivory,
         foregroundColor: AppColors.deepForest,
         elevation: 0,
+        title: Text(l10n.register),
       ),
       body: SafeArea(
         child: Center(
@@ -65,80 +81,74 @@ class _RegisterPageState extends State<RegisterPage> {
                       size: 60,
                       color: AppColors.deepForest,
                     ),
-
                     const SizedBox(height: 20),
-
-                    const Text(
-                      'Create Account',
+                    Text(
+                      l10n.createAccount,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 28,
+                      style: const TextStyle(
+                        fontSize: 27,
                         fontWeight: FontWeight.bold,
                         color: AppColors.deepForest,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
-                    const Text(
-                      'Join our library community today.',
+                    Text(
+                      l10n.registerSubtitle,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: AppColors.charcoal,
+                      style: const TextStyle(
                         fontSize: 15,
+                        color: AppColors.charcoal,
                       ),
                     ),
+                    const SizedBox(height: 35),
 
-                    const SizedBox(height: 32),
-
-                    _buildLabel('Full Name'),
+                    _buildLabel(l10n.fullName),
+                    const SizedBox(height: 8),
                     TextFormField(
                       controller: _nameController,
                       keyboardType: TextInputType.name,
-                      decoration: const InputDecoration(
-                        hintText: 'Enter your full name',
-                        prefixIcon: Icon(Icons.person_outline),
+                      decoration: InputDecoration(
+                        hintText: l10n.enterFullName,
+                        prefixIcon: const Icon(Icons.person_outline),
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your name';
+                          return l10n.nameRequired;
                         }
                         return null;
                       },
                     ),
+                    const SizedBox(height: 20),
 
-                    const SizedBox(height: 18),
-
-                    _buildLabel('Phone Number'),
+                    _buildLabel(l10n.phone),
+                    const SizedBox(height: 8),
                     TextFormField(
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
-                      decoration: const InputDecoration(
-                        hintText: 'Enter your phone number',
-                        prefixIcon: Icon(Icons.phone_outlined),
+                      decoration: InputDecoration(
+                        hintText: l10n.enterPhone,
+                        prefixIcon: const Icon(Icons.phone_outlined),
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your phone number';
+                          return l10n.phoneRequired;
                         }
-
                         if (!RegExp(r'^[0-9+ ]{8,16}$')
                             .hasMatch(value.trim())) {
-                          return 'Enter a valid phone number';
+                          return l10n.invalidPhone;
                         }
-
                         return null;
                       },
                     ),
+                    const SizedBox(height: 20),
 
-                    const SizedBox(height: 18),
-
-                    _buildLabel('Password'),
+                    _buildLabel(l10n.password),
+                    const SizedBox(height: 8),
                     TextFormField(
                       controller: _passwordController,
                       obscureText: !_passwordVisible,
                       decoration: InputDecoration(
-                        hintText: 'Create a password',
+                        hintText: l10n.enterPassword,
                         prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           onPressed: () {
@@ -155,25 +165,23 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter a password';
+                          return l10n.passwordRequired;
                         }
-
                         if (value.length < 6) {
-                          return 'At least 6 characters required';
+                          return l10n.passwordMinLength;
                         }
-
                         return null;
                       },
                     ),
+                    const SizedBox(height: 20),
 
-                    const SizedBox(height: 18),
-
-                    _buildLabel('Confirm Password'),
+                    _buildLabel(l10n.confirmPassword),
+                    const SizedBox(height: 8),
                     TextFormField(
                       controller: _confirmPasswordController,
                       obscureText: !_confirmPasswordVisible,
                       decoration: InputDecoration(
-                        hintText: 'Confirm your password',
+                        hintText: l10n.enterConfirmPassword,
                         prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           onPressed: () {
@@ -191,45 +199,47 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please confirm your password';
+                          return l10n.confirmPasswordRequired;
                         }
-
                         if (value != _passwordController.text) {
-                          return 'Passwords do not match';
+                          return l10n.passwordMismatch;
                         }
-
                         return null;
                       },
                     ),
-
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 32),
 
                     SizedBox(
                       height: 54,
                       child: ElevatedButton(
                         onPressed: _register,
-                        child: const Text('Create Account'),
+                        child: Text(l10n.register),
                       ),
                     ),
+                    const SizedBox(height: 20),
 
-                    const SizedBox(height: 18),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        const Text('Already have an account?'),
+                        Text(
+                          l10n.haveAccount,
+                          style: const TextStyle(
+                            color: AppColors.charcoal,
+                          ),
+                        ),
                         TextButton(
                           onPressed: () {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const LoginPage(),
+                                builder: (_) => const LoginPage(),
                               ),
                             );
                           },
-                          child: const Text(
-                            'Login',
-                            style: TextStyle(
+                          child: Text(
+                            l10n.login,
+                            style: const TextStyle(
                               color: AppColors.deepForest,
                               fontWeight: FontWeight.bold,
                             ),
@@ -242,19 +252,6 @@ class _RegisterPageState extends State<RegisterPage> {
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontWeight: FontWeight.w600,
-          color: AppColors.deepForest,
         ),
       ),
     );
