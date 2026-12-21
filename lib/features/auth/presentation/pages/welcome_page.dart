@@ -31,7 +31,7 @@ class WelcomePage extends StatelessWidget {
                   const SizedBox(height: 32),
 
                   const Text(
-                    'Welcome to Our Library',
+                    'Welcome to Bokky',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 27,
