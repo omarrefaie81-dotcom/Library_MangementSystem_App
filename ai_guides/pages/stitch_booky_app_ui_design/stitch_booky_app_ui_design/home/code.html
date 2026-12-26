@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصفحة الرئيسية — بوكّي</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest': '#243C35',
+        'warm-gold': '#D5A96B',
+        'ivory': '#F7F4ED',
+        'white': '#FFFFFF',
+        'charcoal': '#333333',
+        'terracotta': '#B65C50',
+        'primary': '#243C35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDE9DE',
+        'on-primary-container': '#07201A',
+        'secondary': '#D5A96B',
+        'on-secondary': '#291800',
+        'secondary-container': '#FFEEDC',
+        'on-secondary-container': '#442B00',
+        'surface': '#F7F4ED',
+        'on-surface': '#333333',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F0E9',
+        'on-surface-variant': '#5F5E59',
+        'outline': '#787771',
+        'outline-variant': '#E5E2DB',
+        'error': '#B65C50',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#442925',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '42px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <!-- Booky Logo Mark -->
+        <div class="w-10 h-10 rounded-DEFAULT bg-surface-container border border-outline-variant shadow-sm flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 10H37C44.1797 10 50 15.8203 50 23C50 27.6 47.6 31.6 44 33.8C48.5 35.8 51.5 40.3 51.5 45.5C51.5 47.2 51.1 48.8 50.5 50.2L32 45L18 49V10Z" fill="#243C35"></path>
+            <path d="M25 10H31V28L28 25.5L25 28V10Z" fill="#D5A96B"></path>
+            <path d="M8 44C17 44 26 48 32 54C38 48 47 44 56 44V51C47 51 38 54.5 32 60C26 54.5 17 51 8 51V44Z" fill="#243C35"></path>
+            <path d="M10 40C18.5 40 26.5 44 32 49.5C37.5 44 45.5 40 54 40V45.5C46 45.5 38 49 32 54.5C26 49 18 45.5 10 45.5V40Z" fill="#F7F4ED"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary font-bold">بوكّي</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">• مرحباً، أحمد</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">اكتشف كتابك القادم اليوم</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant shadow-sm hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-section px-page-margin">
+
+      <!-- Search Bar -->
+      <section aria-label="البحث السريع">
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm bg-surface-container border border-outline-variant rounded-md px-gutter-lg py-gutter-md shadow-sm focus-within:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">search</span>
+          <input type="search" aria-label="ابحث عن كتاب أو مؤلف" placeholder="ابحث عن كتاب، مؤلف، أو تصنيف..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          <a href="../search/Search.html" aria-label="تصفية البحث" class="text-primary p-0.5 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">tune</span>
+          </a>
+        </form>
+      </section>
+
+      <!-- Featured Books Section -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">كتب مختارة لك</h2>
+          <a href="../catalog/BookCatalog.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">عرض الكل</a>
+        </div>
+
+        <div class="flex gap-gutter-md overflow-x-auto pb-1 -mx-page-margin px-page-margin">
+          <!-- Featured Card 1 -->
+          <a href="../book-details/BookDetails.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-44 shrink-0 bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative w-full aspect-[3/4] rounded-DEFAULT overflow-hidden bg-surface-container-low">
+              <img src="images/image_1.png" alt="غلاف كتاب ثلاثية غرناطة" class="w-full h-full object-cover">
+              <span class="absolute top-2 right-2 inline-flex items-center gap-1 bg-secondary text-on-secondary rounded-full px-gutter-sm py-0.5 shadow-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">مميز</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface line-clamp-1">ثلاثية غرناطة</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-1">رضوى عاشور</p>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.8</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">متاح</span>
+            </div>
+          </a>
+
+          <!-- Featured Card 2 -->
+          <a href="../book-details/BookDetails.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-44 shrink-0 bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative w-full aspect-[3/4] rounded-DEFAULT overflow-hidden bg-surface-container-low">
+              <img src="images/image_2.png" alt="غلاف كتاب تاريخ العلوم عند العرب" class="w-full h-full object-cover">
+              <span class="absolute top-2 right-2 inline-flex items-center gap-1 bg-secondary text-on-secondary rounded-full px-gutter-sm py-0.5 shadow-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">مميز</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface line-clamp-1">تاريخ العلوم عند العرب</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-1">عمر فروخ</p>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.7</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">متاح</span>
+            </div>
+          </a>
+
+          <!-- Featured Card 3 -->
+          <a href="../book-details/BookDetails.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-44 shrink-0 bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="relative w-full aspect-[3/4] rounded-DEFAULT overflow-hidden bg-surface-container-low">
+              <img src="images/image_3.png" alt="غلاف كتاب العادات الذرية" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface line-clamp-1">العادات الذرية</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-1">جيمس كلير</p>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.9</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-error-container bg-error-container px-gutter-sm py-0.5 rounded-full">مستعار</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Categories Section -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">التصنيفات</h2>
+          <a href="../categories/Categories.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">جميع التصنيفات</a>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <a href="../category-books/CategoryBooks.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col items-center gap-gutter-xs text-center hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="w-10 h-10 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">auto_stories</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">روايات</span>
+          </a>
+
+          <a href="../category-books/CategoryBooks.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col items-center gap-gutter-xs text-center hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="w-10 h-10 rounded-DEFAULT bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">science</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">علوم</span>
+          </a>
+
+          <a href="../category-books/CategoryBooks.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col items-center gap-gutter-xs text-center hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="w-10 h-10 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">history_edu</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">تاريخ</span>
+          </a>
+
+          <a href="../category-books/CategoryBooks.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col items-center gap-gutter-xs text-center hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="w-10 h-10 rounded-DEFAULT bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">code</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">برمجة</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Popular Books Section -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">الأكثر شعبية</h2>
+          <a href="../catalog/BookCatalog.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">المزيد</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <a href="../book-details/BookDetails.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="images/image_4.png" alt="غلاف كتاب مدن الملح" class="w-16 h-22 aspect-[3/4] object-cover rounded-sm shrink-0 bg-surface-container-low">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">مدن الملح</h3>
+                <span class="material-symbols-outlined text-[18px] text-error shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">عبد الرحمن منيف</p>
+              <div class="flex items-center justify-between pt-1">
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.9</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">(215)</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">متاح</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="../book-details/BookDetails.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex items-center gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <img src="images/image_5.png" alt="غلاف كتاب عالم صوفي" class="w-16 h-22 aspect-[3/4] object-cover rounded-sm shrink-0 bg-surface-container-low">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">عالم صوفي</h3>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">favorite</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">جوستاين غاردر</p>
+              <div class="flex items-center justify-between pt-1">
+                <div class="flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.6</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">(184)</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">متاح</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recently Added Books Section -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">أضيف حديثاً</h2>
+          <a href="../catalog/BookCatalog.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">عرض الكل</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <a href="../book-details/BookDetails.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm h-full hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="w-full aspect-[3/4] rounded-DEFAULT overflow-hidden bg-surface-container-low">
+              <img src="images/image_6.png" alt="غلاف كتاب الشيفرة النظيفة" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-0.5 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface line-clamp-1">الشيفرة النظيفة</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-1">روبرت مارتن</p>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.9</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">جديد</span>
+            </div>
+          </a>
+
+          <a href="../book-details/BookDetails.html" class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm h-full hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="w-full aspect-[3/4] rounded-DEFAULT overflow-hidden bg-surface-container-low">
+              <img src="images/image_7.png" alt="غلاف كتاب الكون" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-0.5 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface line-clamp-1">الكون</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-1">كارل ساغان</p>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.8</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">جديد</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-30">
+      <div class="max-w-[390px] mx-auto bg-surface-container border-t border-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 items-center shadow-sm">
+        <a href="Home.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold">الرئيسية</span>
+        </a>
+        <a href="../catalog/BookCatalog.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">menu_book</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">الكتب</span>
+        </a>
+        <a href="../categories/Categories.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">grid_view</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">التصنيفات</span>
+        </a>
+        <a href="../favorites/Favorites.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">favorite</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">المفضلة</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">حسابي</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../generated/app_localizations.dart';
+import '../../../home/presentation/pages/home_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -27,12 +26,9 @@ class _LoginPageState extends State<LoginPage> {
 
   void _login() {
     if (_formKey.currentState!.validate()) {
-      final l10n = AppLocalizations.of(context)!;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.loginFormValid),
-        ),
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const HomePage()),
       );
     }
   }
@@ -40,14 +36,10 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: AppColors.ivory,
-      appBar: AppBar(
-        backgroundColor: AppColors.ivory,
-        foregroundColor: AppColors.deepForest,
-        elevation: 0,
-      ),
+      appBar: AppBar(elevation: 0),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -59,36 +51,33 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.menu_book_rounded,
                       size: 65,
-                      color: AppColors.deepForest,
+                      color: colors.primary,
                     ),
                     const SizedBox(height: 24),
                     Text(
                       l10n.welcomeBack,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.deepForest,
+                        color: colors.primary,
                       ),
                     ),
                     const SizedBox(height: 10),
                     Text(
                       l10n.loginSubtitle,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        color: AppColors.charcoal,
-                      ),
+                      style: TextStyle(fontSize: 15, color: colors.onSurface),
                     ),
                     const SizedBox(height: 40),
                     Text(
                       l10n.phone,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: AppColors.deepForest,
+                        color: colors.primary,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -103,8 +92,9 @@ class _LoginPageState extends State<LoginPage> {
                         if (value == null || value.trim().isEmpty) {
                           return l10n.phoneRequired;
                         }
-                        if (!RegExp(r'^[0-9+ ]{8,16}$')
-                            .hasMatch(value.trim())) {
+                        if (!RegExp(
+                          r'^[0-9+ ]{8,16}$',
+                        ).hasMatch(value.trim())) {
                           return l10n.invalidPhone;
                         }
                         return null;
@@ -113,9 +103,9 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 20),
                     Text(
                       l10n.password,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: AppColors.deepForest,
+                        color: colors.primary,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -163,9 +153,7 @@ class _LoginPageState extends State<LoginPage> {
                       children: [
                         Text(
                           l10n.noAccount,
-                          style: const TextStyle(
-                            color: AppColors.charcoal,
-                          ),
+                          style: TextStyle(color: colors.onSurface),
                         ),
                         TextButton(
                           onPressed: () {
@@ -178,8 +166,8 @@ class _LoginPageState extends State<LoginPage> {
                           },
                           child: Text(
                             l10n.register,
-                            style: const TextStyle(
-                              color: AppColors.deepForest,
+                            style: TextStyle(
+                              color: colors.primary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

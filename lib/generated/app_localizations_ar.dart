@@ -128,4 +128,127 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logoutConfirmation => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get catalogTitle => 'جميع الكتب';
+
+  @override
+  String get catalogSubtitle => 'الكتب المتوفرة في المكتبة';
+
+  @override
+  String get catalogSearchHint => 'ابحث بالعنوان أو اسم المؤلف...';
+
+  @override
+  String get catalogAll => 'الكل';
+
+  @override
+  String get catalogLoadError => 'تعذر تحميل الكتالوج';
+
+  @override
+  String get catalogLoadErrorMessage =>
+      'تعذر تحميل بيانات الكتب. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get catalogApiNotConfigured => 'خدمة الكتالوج غير مُعدة بعد.';
+
+  @override
+  String get catalogEmpty => 'لا توجد كتب متاحة';
+
+  @override
+  String get catalogEmptySubtitle => 'الكتالوج فارغ حالياً.';
+
+  @override
+  String get catalogNoResults => 'لا توجد كتب مطابقة';
+
+  @override
+  String get catalogNoResultsSubtitle => 'جرّب بحثاً أو تصنيفاً آخر.';
+
+  @override
+  String get catalogAvailable => 'متاح';
+
+  @override
+  String get catalogUnavailable => 'مستعار';
+
+  @override
+  String get bookDetailsTitle => 'تفاصيل الكتاب';
+
+  @override
+  String get bookDetailsCategory => 'التصنيف';
+
+  @override
+  String get bookDetailsRating => 'التقييم';
+
+  @override
+  String get homeBrand => 'بوكّي';
+
+  @override
+  String get homeGreeting => 'مرحباً';
+
+  @override
+  String get homeSubtitle => 'اكتشف كتابك القادم اليوم';
+
+  @override
+  String get homeSearchHint => 'ابحث عن كتاب أو مؤلف أو تصنيف...';
+
+  @override
+  String get homeFeatured => 'اختيارات منسقة';
+
+  @override
+  String get homeViewAll => 'عرض الكل';
+
+  @override
+  String get homeCategories => 'التصنيفات';
+
+  @override
+  String get homePopular => 'الأكثر شعبية';
+
+  @override
+  String get homeMore => 'المزيد';
+
+  @override
+  String get homeMoreBooks => 'المزيد من الكتب لاستكشافها';
+
+  @override
+  String get homePending => 'الكتب قيد الانتظار';
+
+  @override
+  String get homePendingSubtitle =>
+      'ستظهر بيانات الكتب هنا بعد توفير واجهة كتالوج الكتب.';
+
+  @override
+  String get homeNavHome => 'الرئيسية';
+
+  @override
+  String get homeNavCatalog => 'الكتب';
+
+  @override
+  String get homeNavProfile => 'حسابي';
+
+  @override
+  String get homeCategoriesPending => 'التصنيفات قيد الانتظار';
+
+  @override
+  String get homeCategoriesPendingSubtitle =>
+      'ستظهر التصنيفات عند توفر بيانات الكتالوج.';
+
+  @override
+  String get bookDetailsPrice => 'السعر';
+
+  @override
+  String get bookDetailsQuantity => 'الكمية المتوفرة';
+
+  @override
+  String get bookDetailsDescription => 'وصف الكتاب';
+
+  @override
+  String get themeTitle => 'المظهر';
+
+  @override
+  String get themeLight => 'المظهر الفاتح';
+
+  @override
+  String get themeDark => 'المظهر الداكن';
+
+  @override
+  String get themeSaveError => 'تعذر حفظ إعداد المظهر. يرجى المحاولة مرة أخرى.';
 }

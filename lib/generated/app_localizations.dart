@@ -337,6 +337,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to logout?'**
   String get logoutConfirmation;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All Books'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Books available in the library'**
+  String get catalogSubtitle;
+
+  /// No description provided for @catalogSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title or author...'**
+  String get catalogSearchHint;
+
+  /// No description provided for @catalogAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get catalogAll;
+
+  /// No description provided for @catalogLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the catalog'**
+  String get catalogLoadError;
+
+  /// No description provided for @catalogLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load catalog data. Please try again.'**
+  String get catalogLoadErrorMessage;
+
+  /// No description provided for @catalogApiNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog service is not configured yet.'**
+  String get catalogApiNotConfigured;
+
+  /// No description provided for @catalogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No books available'**
+  String get catalogEmpty;
+
+  /// No description provided for @catalogEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog is empty at the moment.'**
+  String get catalogEmptySubtitle;
+
+  /// No description provided for @catalogNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching books'**
+  String get catalogNoResults;
+
+  /// No description provided for @catalogNoResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or category.'**
+  String get catalogNoResultsSubtitle;
+
+  /// No description provided for @catalogAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get catalogAvailable;
+
+  /// No description provided for @catalogUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get catalogUnavailable;
+
+  /// No description provided for @bookDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Details'**
+  String get bookDetailsTitle;
+
+  /// No description provided for @bookDetailsCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get bookDetailsCategory;
+
+  /// No description provided for @bookDetailsRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get bookDetailsRating;
+
+  /// No description provided for @homeBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Bokky'**
+  String get homeBrand;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get homeGreeting;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover your next book today'**
+  String get homeSubtitle;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a book, author, or category...'**
+  String get homeSearchHint;
+
+  /// No description provided for @homeFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Curated picks'**
+  String get homeFeatured;
+
+  /// No description provided for @homeViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get homeViewAll;
+
+  /// No description provided for @homeCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get homeCategories;
+
+  /// No description provided for @homePopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Most popular'**
+  String get homePopular;
+
+  /// No description provided for @homeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get homeMore;
+
+  /// No description provided for @homeMoreBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'More books to explore'**
+  String get homeMoreBooks;
+
+  /// No description provided for @homePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Books are pending'**
+  String get homePending;
+
+  /// No description provided for @homePendingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book data will appear here after the catalog API is available.'**
+  String get homePendingSubtitle;
+
+  /// No description provided for @homeNavHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeNavHome;
+
+  /// No description provided for @homeNavCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get homeNavCatalog;
+
+  /// No description provided for @homeNavProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get homeNavProfile;
+
+  /// No description provided for @homeCategoriesPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories pending'**
+  String get homeCategoriesPending;
+
+  /// No description provided for @homeCategoriesPendingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories will appear when their catalog data is available.'**
+  String get homeCategoriesPendingSubtitle;
+
+  /// Label for the book price
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get bookDetailsPrice;
+
+  /// Label for the available quantity
+  ///
+  /// In en, this message translates to:
+  /// **'Available Quantity'**
+  String get bookDetailsQuantity;
+
+  /// Label for the book description
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get bookDetailsDescription;
+
+  /// No description provided for @themeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get themeTitle;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light theme'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark theme'**
+  String get themeDark;
+
+  /// No description provided for @themeSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your theme preference. Please try again.'**
+  String get themeSaveError;
 }
 
 class _AppLocalizationsDelegate

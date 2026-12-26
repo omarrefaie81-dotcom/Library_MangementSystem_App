@@ -128,4 +128,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutConfirmation => 'Are you sure you want to logout?';
+
+  @override
+  String get catalogTitle => 'All Books';
+
+  @override
+  String get catalogSubtitle => 'Books available in the library';
+
+  @override
+  String get catalogSearchHint => 'Search by title or author...';
+
+  @override
+  String get catalogAll => 'All';
+
+  @override
+  String get catalogLoadError => 'Could not load the catalog';
+
+  @override
+  String get catalogLoadErrorMessage =>
+      'Unable to load catalog data. Please try again.';
+
+  @override
+  String get catalogApiNotConfigured =>
+      'The catalog service is not configured yet.';
+
+  @override
+  String get catalogEmpty => 'No books available';
+
+  @override
+  String get catalogEmptySubtitle => 'The catalog is empty at the moment.';
+
+  @override
+  String get catalogNoResults => 'No matching books';
+
+  @override
+  String get catalogNoResultsSubtitle => 'Try a different search or category.';
+
+  @override
+  String get catalogAvailable => 'Available';
+
+  @override
+  String get catalogUnavailable => 'Unavailable';
+
+  @override
+  String get bookDetailsTitle => 'Book Details';
+
+  @override
+  String get bookDetailsCategory => 'Category';
+
+  @override
+  String get bookDetailsRating => 'Rating';
+
+  @override
+  String get homeBrand => 'Bokky';
+
+  @override
+  String get homeGreeting => 'Hello';
+
+  @override
+  String get homeSubtitle => 'Discover your next book today';
+
+  @override
+  String get homeSearchHint => 'Search for a book, author, or category...';
+
+  @override
+  String get homeFeatured => 'Curated picks';
+
+  @override
+  String get homeViewAll => 'View all';
+
+  @override
+  String get homeCategories => 'Categories';
+
+  @override
+  String get homePopular => 'Most popular';
+
+  @override
+  String get homeMore => 'More';
+
+  @override
+  String get homeMoreBooks => 'More books to explore';
+
+  @override
+  String get homePending => 'Books are pending';
+
+  @override
+  String get homePendingSubtitle =>
+      'Book data will appear here after the catalog API is available.';
+
+  @override
+  String get homeNavHome => 'Home';
+
+  @override
+  String get homeNavCatalog => 'Books';
+
+  @override
+  String get homeNavProfile => 'My account';
+
+  @override
+  String get homeCategoriesPending => 'Categories pending';
+
+  @override
+  String get homeCategoriesPendingSubtitle =>
+      'Categories will appear when their catalog data is available.';
+
+  @override
+  String get bookDetailsPrice => 'Price';
+
+  @override
+  String get bookDetailsQuantity => 'Available Quantity';
+
+  @override
+  String get bookDetailsDescription => 'Description';
+
+  @override
+  String get themeTitle => 'Appearance';
+
+  @override
+  String get themeLight => 'Light theme';
+
+  @override
+  String get themeDark => 'Dark theme';
+
+  @override
+  String get themeSaveError =>
+      'Could not save your theme preference. Please try again.';
 }

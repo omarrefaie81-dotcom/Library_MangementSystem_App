@@ -45,3 +45,30 @@ app.*.map.json
 /android/app/release
 
 /android/build/
+
+# Local backups and diagnostic logs
+/android-config-backup/
+/android/gradle.properties.before-newdsl-test
+/jni-build-error.txt
+/jni-build-info.txt
+
+# Nested Flutter example project
+/ai_guides/base_project/
+
+# Local editor and devtools settings
+/.vscode/
+/devtools_options.yaml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Flutter local files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+
+# Android local configuration
+android/local.properties

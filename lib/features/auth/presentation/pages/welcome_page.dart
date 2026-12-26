@@ -1,8 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/providers/language_provider.dart';
 import '../../../../generated/app_localizations.dart';
 import 'login_page.dart';
@@ -16,23 +14,20 @@ class WelcomePage extends StatelessWidget {
     final languageProvider = context.watch<LanguageProvider>();
     final l10n = AppLocalizations.of(context)!;
     final isArabic = languageProvider.locale.languageCode == 'ar';
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: AppColors.ivory,
       body: SafeArea(
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   PopupMenuButton<String>(
                     onSelected: languageProvider.changeLanguage,
-                    color: Colors.white,
+                    color: colors.surface,
                     elevation: 4,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -47,9 +42,9 @@ class WelcomePage extends StatelessWidget {
                             Text(l10n.english),
                             if (!isArabic) ...[
                               const Spacer(),
-                              const Icon(
+                              Icon(
                                 Icons.check,
-                                color: AppColors.deepForest,
+                                color: colors.primary,
                                 size: 18,
                               ),
                             ],
@@ -65,9 +60,9 @@ class WelcomePage extends StatelessWidget {
                             Text(l10n.arabic),
                             if (isArabic) ...[
                               const Spacer(),
-                              const Icon(
+                              Icon(
                                 Icons.check,
-                                color: AppColors.deepForest,
+                                color: colors.primary,
                                 size: 18,
                               ),
                             ],
@@ -81,10 +76,10 @@ class WelcomePage extends StatelessWidget {
                         vertical: 10,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: colors.surface,
                         borderRadius: BorderRadius.circular(30),
                         border: Border.all(
-                          color: AppColors.deepForest.withValues(alpha: 0.15),
+                          color: colors.onSurface.withValues(alpha: 0.16),
                         ),
                         boxShadow: [
                           BoxShadow(
@@ -97,23 +92,23 @@ class WelcomePage extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.language_rounded,
-                            color: AppColors.deepForest,
+                            color: colors.primary,
                             size: 20,
                           ),
                           const SizedBox(width: 8),
                           Text(
                             isArabic ? 'العربية' : 'English',
-                            style: const TextStyle(
-                              color: AppColors.deepForest,
+                            style: TextStyle(
+                              color: colors.primary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(width: 5),
-                          const Icon(
+                          Icon(
                             Icons.keyboard_arrow_down_rounded,
-                            color: AppColors.deepForest,
+                            color: colors.primary,
                             size: 20,
                           ),
                         ],
@@ -145,20 +140,20 @@ class WelcomePage extends StatelessWidget {
                         Text(
                           l10n.welcomeTitle,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.bold,
-                            color: AppColors.deepForest,
+                            color: colors.primary,
                           ),
                         ),
                         const SizedBox(height: 12),
                         Text(
                           l10n.welcomeSubtitle,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             height: 1.7,
-                            color: AppColors.charcoal,
+                            color: colors.onSurface,
                           ),
                         ),
                         const SizedBox(height: 40),
@@ -191,9 +186,9 @@ class WelcomePage extends StatelessWidget {
                               );
                             },
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.deepForest,
-                              side: const BorderSide(
-                                color: AppColors.deepForest,
+                              foregroundColor: colors.primary,
+                              side: BorderSide(
+                                color: colors.primary,
                                 width: 1.5,
                               ),
                               shape: RoundedRectangleBorder(

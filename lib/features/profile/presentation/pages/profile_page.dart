@@ -1,6 +1,8 @@
-
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/providers/theme_provider.dart';
 import '../../../../generated/app_localizations.dart';
 import '../../../auth/presentation/pages/welcome_page.dart';
 
@@ -17,6 +19,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _editProfile() async {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
 
     final nameController = TextEditingController(text: _name);
     final phoneController = TextEditingController(text: _phone);
@@ -25,7 +28,7 @@ class _ProfilePageState extends State<ProfilePage> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: AppColors.ivory,
+          backgroundColor: colors.surface,
           title: Text(l10n.editProfile),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -80,12 +83,13 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _logout() async {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
 
     final shouldLogout = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: AppColors.ivory,
+          backgroundColor: colors.surface,
           title: Text(l10n.logout),
           content: Text(l10n.logoutConfirmation),
           actions: [
@@ -94,9 +98,7 @@ class _ProfilePageState extends State<ProfilePage> {
               child: Text(l10n.cancel),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.terracotta,
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: colors.error),
               onPressed: () => Navigator.pop(dialogContext, true),
               child: Text(l10n.logout),
             ),
@@ -108,10 +110,8 @@ class _ProfilePageState extends State<ProfilePage> {
     if (shouldLogout == true && mounted) {
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(
-          builder: (_) => const WelcomePage(),
-        ),
-            (route) => false,
+        MaterialPageRoute(builder: (_) => const WelcomePage()),
+        (route) => false,
       );
     }
   }
@@ -121,11 +121,12 @@ class _ProfilePageState extends State<ProfilePage> {
     required String title,
     required String value,
   }) {
+    final colors = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.deepForest, size: 23),
+          Icon(icon, color: colors.primary, size: 23),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -133,16 +134,13 @@ class _ProfilePageState extends State<ProfilePage> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
-                    color: AppColors.charcoal,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: colors.onSurface, fontSize: 13),
                 ),
                 const SizedBox(height: 5),
                 Text(
                   value,
-                  style: const TextStyle(
-                    color: AppColors.deepForest,
+                  style: TextStyle(
+                    color: colors.primary,
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
                   ),
@@ -158,15 +156,11 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final themeProvider = context.watch<ThemeProvider>();
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: AppColors.ivory,
-      appBar: AppBar(
-        title: Text(l10n.profile),
-        backgroundColor: AppColors.ivory,
-        foregroundColor: AppColors.deepForest,
-        elevation: 0,
-      ),
+      appBar: AppBar(title: Text(l10n.profile), elevation: 0),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -177,36 +171,34 @@ class _ProfilePageState extends State<ProfilePage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 20),
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 48,
-                    backgroundColor: AppColors.deepForest,
+                    backgroundColor: colors.primary,
                     child: Icon(
                       Icons.person,
                       size: 55,
-                      color: Colors.white,
+                      color: colors.onPrimary,
                     ),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     _name,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 23,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.deepForest,
+                      color: colors.primary,
                     ),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     l10n.libraryMember,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppColors.charcoal,
-                    ),
+                    style: TextStyle(color: colors.onSurface),
                   ),
                   const SizedBox(height: 35),
                   Card(
-                    color: Colors.white,
+                    color: colors.surface,
                     elevation: 1,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -218,10 +210,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         children: [
                           Text(
                             l10n.personalInformation,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.deepForest,
+                              color: colors.primary,
                             ),
                           ),
                           const Divider(height: 28),
@@ -236,6 +228,29 @@ class _ProfilePageState extends State<ProfilePage> {
                             value: _phone,
                           ),
                         ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  Card(
+                    color: colors.surface,
+                    child: SwitchListTile(
+                      secondary: Icon(
+                        themeProvider.themeMode == ThemeMode.dark
+                            ? Icons.dark_mode_outlined
+                            : Icons.light_mode_outlined,
+                        color: colors.primary,
+                      ),
+                      title: Text(l10n.themeTitle),
+                      subtitle: Text(
+                        themeProvider.themeMode == ThemeMode.dark
+                            ? l10n.themeDark
+                            : l10n.themeLight,
+                      ),
+                      value: themeProvider.themeMode == ThemeMode.dark,
+                      activeThumbColor: colors.primary,
+                      onChanged: (isDark) => _setThemeMode(
+                        isDark ? ThemeMode.dark : ThemeMode.light,
                       ),
                     ),
                   ),
@@ -256,10 +271,8 @@ class _ProfilePageState extends State<ProfilePage> {
                       icon: const Icon(Icons.logout),
                       label: Text(l10n.logout),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.terracotta,
-                        side: const BorderSide(
-                          color: AppColors.terracotta,
-                        ),
+                        foregroundColor: colors.error,
+                        side: const BorderSide(color: AppColors.terracotta),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -273,5 +286,18 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
       ),
     );
+  }
+
+  Future<void> _setThemeMode(ThemeMode mode) async {
+    try {
+      await context.read<ThemeProvider>().setThemeMode(mode);
+    } catch (error, stackTrace) {
+      debugPrint('Could not persist theme preference: $error\n$stackTrace');
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.themeSaveError)));
+    }
   }
 }

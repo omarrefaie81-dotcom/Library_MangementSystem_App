@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البحث عن الكتب — بوكّي</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest': '#243C35',
+        'warm-gold': '#D5A96B',
+        'ivory': '#F7F4ED',
+        'white': '#FFFFFF',
+        'charcoal': '#333333',
+        'terracotta': '#B65C50',
+        'primary': '#243C35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDE9DE',
+        'on-primary-container': '#07201A',
+        'secondary': '#D5A96B',
+        'on-secondary': '#291800',
+        'secondary-container': '#FFEEDC',
+        'on-secondary-container': '#442B00',
+        'surface': '#F7F4ED',
+        'on-surface': '#333333',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F0E9',
+        'on-surface-variant': '#5F5E59',
+        'outline': '#787771',
+        'outline-variant': '#E5E2DB',
+        'error': '#B65C50',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#442925',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '42px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-surface flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="العودة" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface border border-outline-variant shadow-sm hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">البحث عن الكتب</h1>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin">
+
+      <!-- Prominent Search Input -->
+      <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" onsubmit="return false;" class="flex items-center gap-gutter-sm bg-surface-container border border-primary rounded-md px-gutter-lg py-gutter-md shadow-sm">
+        <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">search</span>
+        <input id="searchField" type="text" value="غرناطة" oninput="handleSearch(this.value)" aria-label="ابحث عن كتاب أو مؤلف" placeholder="ابحث باسم الكتاب، المؤلف، أو التصنيف..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <button type="button" onclick="clearSearch()" aria-label="مسح البحث" class="text-on-surface-variant hover:text-on-surface p-1 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </form>
+
+      <!-- State Switcher Tabs (to preview Suggestions / Results / Empty cleanly) -->
+      <div class="flex items-center gap-gutter-xs bg-surface-container-low p-1 rounded-md border border-outline-variant" role="tablist" aria-label="حالة البحث">
+        <button type="button" role="tab" onclick="setSearchView(&#39;results&#39;)" id="tab-results" class="flex-1 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">نتائج البحث</button>
+        <button type="button" role="tab" onclick="setSearchView(&#39;suggestions&#39;)" id="tab-suggestions" class="flex-1 py-1.5 rounded-sm text-on-surface-variant font-label text-label-sm">الاقتراحات</button>
+        <button type="button" role="tab" onclick="setSearchView(&#39;empty&#39;)" id="tab-empty" class="flex-1 py-1.5 rounded-sm text-on-surface-variant font-label text-label-sm">لا توجد نتائج</button>
+      </div>
+
+      <!-- VIEW 1: Search Suggestions (Recent + Popular) -->
+      <section id="view-suggestions" hidden class="flex flex-col gap-gutter-xl">
+        <!-- Recent Searches -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">عمليات البحث الأخيرة</h2>
+            <button type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary">مسح الكل</button>
+          </div>
+          <div class="bg-surface-container rounded-lg border border-outline-variant divide-y divide-outline-variant">
+            <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+              <button type="button" onclick="applyQuery(&#39;ثلاثية غرناطة&#39;)" class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">ثلاثية غرناطة</span>
+              </button>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">north_west</span>
+            </div>
+            <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+              <button type="button" onclick="applyQuery(&#39;العادات الذرية&#39;)" class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">العادات الذرية</span>
+              </button>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">north_west</span>
+            </div>
+            <div class="flex items-center justify-between px-gutter-lg py-gutter-md">
+              <button type="button" onclick="applyQuery(&#39;نجيب محفوظ&#39;)" class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">نجيب محفوظ</span>
+              </button>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">north_west</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Popular Searches -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">الأكثر بحثاً</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" onclick="applyQuery(&#39;روايات تاريخية&#39;)" class="bg-surface-container border border-outline-variant rounded-full px-gutter-lg py-gutter-xs font-label text-label-md text-on-surface hover:border-primary transition-colors">روايات تاريخية</button>
+            <button type="button" onclick="applyQuery(&#39;البرمجة&#39;)" class="bg-surface-container border border-outline-variant rounded-full px-gutter-lg py-gutter-xs font-label text-label-md text-on-surface hover:border-primary transition-colors">البرمجة</button>
+            <button type="button" onclick="applyQuery(&#39;تطوير الذات&#39;)" class="bg-surface-container border border-outline-variant rounded-full px-gutter-lg py-gutter-xs font-label text-label-md text-on-surface hover:border-primary transition-colors">تطوير الذات</button>
+            <button type="button" onclick="applyQuery(&#39;عالم صوفي&#39;)" class="bg-surface-container border border-outline-variant rounded-full px-gutter-lg py-gutter-xs font-label text-label-md text-on-surface hover:border-primary transition-colors">عالم صوفي</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Search Results -->
+      <section id="view-results" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">نتائج البحث</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">تم العثور على 2 كتاب</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <div class="relative w-full aspect-[3/4] rounded-DEFAULT overflow-hidden bg-surface-container-low">
+              <a href="../book-details/BookDetails.html" class="block w-full h-full">
+                <img src="images/image_1.png" alt="غلاف كتاب ثلاثية غرناطة" class="w-full h-full object-cover">
+              </a>
+            </div>
+            <a href="../book-details/BookDetails.html" class="flex flex-col gap-0.5 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface line-clamp-1">ثلاثية غرناطة</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-1">رضوى عاشور</p>
+            </a>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.8</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">متاح</span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm h-full">
+            <div class="relative w-full aspect-[3/4] rounded-DEFAULT overflow-hidden bg-surface-container-low">
+              <a href="../book-details/BookDetails.html" class="block w-full h-full">
+                <img src="images/image_2.png" alt="غلاف كتاب تاريخ الأندلس" class="w-full h-full object-cover">
+              </a>
+            </div>
+            <a href="../book-details/BookDetails.html" class="flex flex-col gap-0.5 flex-1">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface line-clamp-1">تاريخ الأندلس</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-1">عبد الرحمن الحجي</p>
+            </a>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">4.6</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-0.5 rounded-full">متاح</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Empty State -->
+      <section id="view-empty" hidden class="flex-1 flex flex-col items-center justify-center text-center py-12 gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-surface-container border border-outline-variant shadow-sm flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[32px]">search_off</span>
+        </div>
+        <div class="flex flex-col gap-1 max-w-[260px]">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">لم يتم العثور على نتائج</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">لم نجد كتباً مطابقة لبحثك. جرّب كلمات مفتاحية أخرى أو تصفح التصنيفات.</p>
+        </div>
+        <a href="../categories/Categories.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-container text-primary border border-primary rounded-md px-gutter-xl py-gutter-sm font-label text-label-lg">تصفح التصنيفات</a>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    function setSearchView(view) {
+      const views = ['results', 'suggestions', 'empty'];
+      views.forEach(v => {
+        document.getElementById('view-' + v).hidden = (v !== view);
+        const tab = document.getElementById('tab-' + v);
+        if (v === view) {
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-variant');
+        } else {
+          tab.classList.remove('bg-primary', 'text-on-primary');
+          tab.classList.add('text-on-surface-variant');
+        }
+      });
+    }
+    function clearSearch() {
+      document.getElementById('searchField').value = '';
+      setSearchView('suggestions');
+    }
+    function applyQuery(q) {
+      document.getElementById('searchField').value = q;
+      setSearchView('results');
+    }
+    function handleSearch(val) {
+      if (!val.trim()) setSearchView('suggestions');
+      else setSearchView('results');
+    }
+  </script>
+
+
+</body></html>

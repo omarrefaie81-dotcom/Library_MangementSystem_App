@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-import '../../../../app/theme/app_colors.dart';
 import '../../../../generated/app_localizations.dart';
 import 'login_page.dart';
 
@@ -35,36 +33,27 @@ class _RegisterPageState extends State<RegisterPage> {
     if (_formKey.currentState!.validate()) {
       final l10n = AppLocalizations.of(context)!;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(l10n.registrationFormValid),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.registrationFormValid)));
     }
   }
 
   Widget _buildLabel(String text) {
+    final colors = Theme.of(context).colorScheme;
     return Text(
       text,
-      style: const TextStyle(
-        fontWeight: FontWeight.w600,
-        color: AppColors.deepForest,
-      ),
+      style: TextStyle(fontWeight: FontWeight.w600, color: colors.primary),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: AppColors.ivory,
-      appBar: AppBar(
-        backgroundColor: AppColors.ivory,
-        foregroundColor: AppColors.deepForest,
-        elevation: 0,
-        title: Text(l10n.register),
-      ),
+      appBar: AppBar(elevation: 0, title: Text(l10n.register)),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -76,29 +65,26 @@ class _RegisterPageState extends State<RegisterPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.person_add_alt_1_rounded,
                       size: 60,
-                      color: AppColors.deepForest,
+                      color: colors.primary,
                     ),
                     const SizedBox(height: 20),
                     Text(
                       l10n.createAccount,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 27,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.deepForest,
+                        color: colors.primary,
                       ),
                     ),
                     const SizedBox(height: 10),
                     Text(
                       l10n.registerSubtitle,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        color: AppColors.charcoal,
-                      ),
+                      style: TextStyle(fontSize: 15, color: colors.onSurface),
                     ),
                     const SizedBox(height: 35),
 
@@ -133,8 +119,9 @@ class _RegisterPageState extends State<RegisterPage> {
                         if (value == null || value.trim().isEmpty) {
                           return l10n.phoneRequired;
                         }
-                        if (!RegExp(r'^[0-9+ ]{8,16}$')
-                            .hasMatch(value.trim())) {
+                        if (!RegExp(
+                          r'^[0-9+ ]{8,16}$',
+                        ).hasMatch(value.trim())) {
                           return l10n.invalidPhone;
                         }
                         return null;
@@ -187,7 +174,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           onPressed: () {
                             setState(() {
                               _confirmPasswordVisible =
-                              !_confirmPasswordVisible;
+                                  !_confirmPasswordVisible;
                             });
                           },
                           icon: Icon(
@@ -224,9 +211,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       children: [
                         Text(
                           l10n.haveAccount,
-                          style: const TextStyle(
-                            color: AppColors.charcoal,
-                          ),
+                          style: TextStyle(color: colors.onSurface),
                         ),
                         TextButton(
                           onPressed: () {
@@ -239,8 +224,8 @@ class _RegisterPageState extends State<RegisterPage> {
                           },
                           child: Text(
                             l10n.login,
-                            style: const TextStyle(
-                              color: AppColors.deepForest,
+                            style: TextStyle(
+                              color: colors.primary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
